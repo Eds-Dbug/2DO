@@ -1,11 +1,99 @@
-# Tauri + Vue + TypeScript
+# 2D0 Monorepo
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+A monorepo containing the desktop and mobile versions of the 2D0 todo calendar application.
 
-## Recommended IDE Setup
+## Project Structure
 
-- [VS Code](https://code.visualstudio.com/) + [Vue - Official](https://marketplace.visualstudio.com/items?itemName=Vue.volar) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+```
+2D0/
+├── apps/
+│   ├── desktop/          # Tauri + Vue 3 desktop app
+│   │   ├── src/          # Vue frontend
+│   │   ├── src-tauri/    # Rust backend
+│   │   └── package.json
+│   └── mobile/           # Flutter mobile app
+│       ├── lib/          # Dart source code
+│       └── pubspec.yaml
+├── packages/
+│   ├── shared/           # Shared business logic, types, utilities
+│   │   ├── src/
+│   │   │   ├── types/    # TypeScript type definitions
+│   │   │   └── utils/    # Utility functions (date, todo operations)
+│   │   └── package.json
+│   └── ui/               # Shared UI components (Vue components)
+│       ├── src/
+│       │   └── components/
+│       └── package.json
+├── calendars/            # Calendar data files (.ics)
+└── package.json          # Root workspace configuration
+```
 
-<img width="1078" height="1871" alt="Screenshot 2025-10-30 181325" src="https://github.com/user-attachments/assets/6037f73a-e62b-43ca-883c-cbde0c408eb0" />
-<img width="1077" height="1869" alt="Screenshot 2025-10-30 181312" src="https://github.com/user-attachments/assets/a62ea028-0f43-4ca7-ba8e-19bdfba277bb" />
-<img width="1077" height="1872" alt="Screenshot 2025-10-30 181337" src="https://github.com/user-attachments/assets/8a897437-a7dc-4b74-85f4-9e0adc852ee2" />
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- Rust (for desktop app)
+- Flutter (for mobile app)
+
+### Installation
+
+1. Install dependencies from the root:
+```bash
+npm install
+```
+
+2. Build shared packages:
+```bash
+npm run build --workspace=packages/shared
+npm run build --workspace=packages/ui
+```
+
+### Desktop App
+
+The desktop app is built with Tauri (Rust) + Vue 3 + TypeScript.
+
+```bash
+# Development
+npm run dev:desktop
+
+# Build
+npm run build:desktop
+
+# Tauri commands
+npm run tauri:desktop
+```
+
+### Mobile App
+
+The mobile app is built with Flutter.
+
+```bash
+cd apps/mobile
+flutter pub get
+flutter run
+```
+
+## Shared Packages
+
+### @2d0/shared
+
+Contains shared business logic, types, and utilities that can be used by both desktop and mobile apps:
+
+- **Types**: `Todo`, `Calendar`, `TaskFormData`
+- **Date utilities**: Date formatting, parsing, validation
+- **Todo utilities**: Sorting, filtering, grouping functions
+
+### @2d0/ui
+
+Contains shared Vue UI components that can be used by the desktop app. The mobile app will have its own Flutter widgets.
+
+## Development Workflow
+
+1. Make changes to shared packages
+2. Build the shared packages: `npm run build --workspace=packages/shared`
+3. Changes will be reflected in apps that depend on them
+
+## Calendar Data
+
+Calendar files (`.ics` format) are stored in the `calendars/` directory at the root level. Both desktop and mobile apps can access this shared data location.

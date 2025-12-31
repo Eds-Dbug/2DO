@@ -7,10 +7,17 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
 dist
 dist-ssr
 *.local
+
+# Workspace builds
+apps/*/dist
+apps/*/node_modules
+packages/*/dist
+packages/*/node_modules
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +29,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Rust/Tauri
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/Cargo.lock
+
+# Flutter
+apps/mobile/.dart_tool
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/.packages
+apps/mobile/.pub-cache
+apps/mobile/.pub
+apps/mobile/build
